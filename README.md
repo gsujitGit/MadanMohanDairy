@@ -80,8 +80,8 @@ Free-tier quotas and provider terms apply. Reference docs:
 
 ## Brand assets and contact information still needed
 
-- The approved logo could not be retrieved in this session. The current typographic brand and decorative leaf are temporary, not a recreated approved logo. Add the original approved logo to `public/assets/approved-logo.png`; the shared brand loader will use it automatically on public and admin pages. Otherwise the typographic brand remains visible.
-- Packaging illustrations are explicitly labelled design concepts. The hero photograph is representative serving imagery, not the farm's own photograph.
+- The approved logo is integrated from the owner-supplied Madan_Mohan_Dairy_Final_Logo.pdf. The complete page artwork was rendered to a web JPEG without cropping or redesign. It appears in the homepage hero, header, footer and admin branding.
+- Packaging illustrations are explicitly labelled design concepts. The homepage hero now features the approved brand artwork rather than a representative stock photo.
 - Public email is confirmed. The general farm location is known; full street/postal address, PIN code, public telephone/WhatsApp and exact map pin are still pending owner confirmation. The map link currently searches the area; it does not claim an exact farm location.
 - Review Bengali wording and product claims before publication. English operational text remains where clarity matters.
 
