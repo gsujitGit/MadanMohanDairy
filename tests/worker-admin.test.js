@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto,pbkdf2Sync,randomBytes} from 'node:crypto';
+import {admin,notification} from '../worker-admin.js';
+if(!globalThis.crypto)globalThis.crypto=webcrypto;
+const ctx={waitUntil(){}};
+const request=(path,body,headers={})=>new Request('https://dairy.example/api/admin/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...headers},...(body?{body:JSON.stringify(body)}:{})});
+test('anonymous readers and approvals are denied',async()=>{for(const [path,body]of [['enquiries',null],['approve',{id:1}]]){const response=await admin(request(path,body),{},ctx);assert.equal(response.status,401);}});
+test('missing admin secrets fail closed',async()=>{assert.equal((await admin(request('login',{email:'admin',password:'admin'}),{},ctx)).status,503);});
+test('wrong origin is rejected before touching the database',async()=>{assert.equal((await admin(request('approve',{id:1},{Origin:'https://evil.test'}),{},ctx)).status,403);});
+test('authorized session still requires CSRF before approval',async()=>{let updates=0;const env={DB:{prepare(sql){return{bind(){return{async first(){return{email:'admin@test.example',csrf:'valid'};},async run(){updates++;return{meta:{changes:1}};}}}}}}};const response=await admin(request('approve',{id:1},{Cookie:'dairy_admin='+'a'.repeat(64)}),env,ctx);assert.equal(response.status,403);assert.equal(updates,0);});
+test('authenticated approval uses administrator identity and pending-only update',async()=>{let parameters;const env={DB:{prepare(sql){return{bind(...args){return{async first(){return{email:'admin@test.example',csrf:'valid'};},async run(){assert.match(sql,/status='pending'/);parameters=args;return{meta:{changes:1}};}}}}}}};const response=await admin(request('approve',{id:3},{Cookie:'dairy_admin='+'a'.repeat(64),'X-CSRF-Token':'valid'}),env,ctx);assert.equal(response.status,200);assert.deepEqual(parameters,['admin@test.example',3]);});
+test('password login creates only an opaque secure HttpOnly cookie',async()=>{const password=randomBytes(24).toString('hex'),salt=randomBytes(16);const env={ADMIN_EMAIL:'admin@test.example',ADMIN_SALT:salt.toString('hex'),ADMIN_PASSWORD_HASH:pbkdf2Sync(password,salt,100000,32,'sha256').toString('hex'),DB:{prepare(sql){return{bind(){return{async run(){return{};},async first(){return{n:0};}}}}},async batch(){return[];}}};const response=await admin(request('login',{email:env.ADMIN_EMAIL,password}),env,ctx);assert.equal(response.status,200);const cookie=response.headers.get('Set-Cookie');assert.match(cookie,/HttpOnly/);assert.match(cookie,/Secure/);assert.match(cookie,/SameSite=Strict/);assert.ok(!cookie.includes(password));const body=await response.json();assert.equal(body.email,env.ADMIN_EMAIL);assert.equal(body.csrf.length,64);});
+test('email is not attempted without configured credentials',async()=>{await notification({},1);});

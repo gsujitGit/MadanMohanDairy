@@ -1,1 +1,17 @@
-{"name":"madan-mohan-dairy","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"python server.py","cf:dev":"wrangler dev","deploy":"wrangler deploy","db:local":"wrangler d1 execute dairy --local --file=schema.sql","db:remote":"wrangler d1 execute dairy --remote --file=schema.sql"},"devDependencies":{"wrangler":"^4.0.0"}}
+{
+  "name": "madan-mohan-dairy",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python server.py",
+    "cf:dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute dairy --local --file=schema.sql && wrangler d1 execute dairy --local --file=admin_schema.sql",
+    "db:remote": "wrangler d1 execute dairy --remote --file=schema.sql && wrangler d1 execute dairy --remote --file=admin_schema.sql",
+    "test": "python -m unittest discover -s tests -v && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

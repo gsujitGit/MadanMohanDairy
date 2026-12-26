@@ -32,5 +32,5 @@ class EnquiryTests(unittest.TestCase):
  def test_cross_origin(self):self.assertEqual(self.post(self.payload(),"https://evil.example")[0],403)
  def test_oversized(self):self.assertEqual(self.post({"message":"x"*13000})[0],413)
  def test_static_and_no_database_access(self):
-  with urllib.request.urlopen(self.url) as response:self.assertIn(b"Goodness,",response.read())
+  with urllib.request.urlopen(self.url) as response:self.assertIn(b"MADAN MOHAN",response.read())
   with self.assertRaises(urllib.error.HTTPError):urllib.request.urlopen(self.url+"/data/dairy.sqlite3")
