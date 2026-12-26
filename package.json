@@ -1,0 +1,1 @@
+{"name":"madan-mohan-dairy","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"python server.py","cf:dev":"wrangler dev","deploy":"wrangler deploy","db:local":"wrangler d1 execute dairy --local --file=schema.sql","db:remote":"wrangler d1 execute dairy --remote --file=schema.sql"},"devDependencies":{"wrangler":"^4.0.0"}}
