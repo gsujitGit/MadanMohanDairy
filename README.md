@@ -1,4 +1,11 @@
-# Madan Mohan Dairy Farm — Website v2
+# Madan Mohan Dairy Farm
+
+The current homepage uses the approved brand artwork and the owner’s actual building, founder portrait, original bicycle, production team and equipment photographs. Its English/Bengali switch, responsive navigation, filterable gallery and accessible photo viewer work alongside the existing SQLite enquiry and private administration system.
+
+See [ASSET_REVIEW.md](ASSET_REVIEW.md) for the review and use of all 20 recent uploads. The public document section accurately distinguishes GST registration evidence, a historical FSSAI record, a trademark application letter and a sample-specific laboratory report. Original scans stay outside the public web root.
+
+Run `python server.py`, then open the printed local URL. The page can also be opened directly from `public/index.html` for a design-only preview. Administrator setup, email delivery and Cloudflare hosting instructions are below. No public deployment has been performed as part of this redesign.
+
 
 Editorial dairy website with English/Bengali content, paneer and ghee product sections, family history, farm contact information, SQLite enquiry persistence, and a private administrator dashboard. Brand roots since 1997; formal establishment in 2026.
 
@@ -80,9 +87,9 @@ Free-tier quotas and provider terms apply. Reference docs:
 
 ## Brand assets and contact information still needed
 
-- The approved logo is integrated from the owner-supplied Madan_Mohan_Dairy_Final_Logo.pdf. The complete page artwork was rendered to a web JPEG without cropping or redesign. It appears in the homepage hero, header, footer and admin branding.
-- Packaging illustrations are explicitly labelled design concepts. The homepage hero now features the approved brand artwork rather than a representative stock photo.
-- Public email is confirmed. The general farm location is known; full street/postal address, PIN code, public telephone/WhatsApp and exact map pin are still pending owner confirmation. The map link currently searches the area; it does not claim an exact farm location.
+- The approved logo is integrated from the owner-supplied Madan_Mohan_Dairy_Final_Logo.pdf. The complete page artwork was rendered to a web JPEG without cropping or redesign. It appears in the public header, product artwork, footer and admin branding.
+- The homepage hero uses the actual dairy building. The Malai Paneer product area uses the actual curds photograph; the Pure Ghee area uses the approved brand artwork and labels it illustrative.
+- Public email and both business phone/WhatsApp numbers are confirmed. The general farm location is included; the conflicting PIN codes and exact map pin remain unconfirmed. The map link searches the area.
 - Review Bengali wording and product claims before publication. English operational text remains where clarity matters.
 
 ## Verification
