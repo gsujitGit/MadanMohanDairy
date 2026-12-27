@@ -89,7 +89,7 @@ Free-tier quotas and provider terms apply. Reference docs:
 
 - The approved logo is integrated from the owner-supplied Madan_Mohan_Dairy_Final_Logo.pdf. The complete page artwork was rendered to a web JPEG without cropping or redesign. It appears in the public header, product artwork, footer and admin branding.
 - The homepage hero uses the actual dairy building. The Malai Paneer product area uses the actual curds photograph; the Pure Ghee area uses the approved brand artwork and labels it illustrative.
-- Public email and both business phone/WhatsApp numbers are confirmed. The general farm location is included; the conflicting PIN codes and exact map pin remain unconfirmed. The map link searches the area.
+- Public email is confirmed. The business phone/WhatsApp number is +91 9679905024. The general farm location is included; the conflicting PIN codes and exact map pin remain unconfirmed. The map link searches the area.
 - Review Bengali wording and product claims before publication. English operational text remains where clarity matters.
 
 ## Verification

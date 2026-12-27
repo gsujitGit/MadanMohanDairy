@@ -29,7 +29,7 @@ Original document scans and Library identity metadata are retained under ignored
 
 The founder section describes the supplied family history in third person. It does not fabricate a personal quotation from Uttam. Product quantities and prices are confirmed on enquiry; the approved logo's product illustrations are described as brand artwork.
 
-Both business phone numbers were approved in the preceding conversation: +91 9732591292 and +91 9679905024. Both are included as phone and WhatsApp links. The conflicting PIN codes were omitted pending a single confirmed current postal address. The map link searches the area, rather than claiming a verified farm pin.
+The owner’s corrected permanent business phone and WhatsApp number is +91 9679905024. Use this number consistently in every website contact location. The conflicting PIN codes remain omitted pending a single confirmed current postal address. The map link searches the area rather than claiming a verified farm pin.
 
 ## Verification
 
